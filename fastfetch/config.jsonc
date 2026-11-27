@@ -17,52 +17,58 @@
 	},
 	
 	"separator",
-	"os",
+	
+	{
+	"type": "os",
+	"key": "OS "
+	},
 
 	{
 	"type": "uptime",
-	"key": "up"
+	"key": "UP "
 	},
 
 	{
 	"type": "packages",
-	"key": "pac"
+	"key": "PKG"
 	},
 
 	{
 	"type": "display",
-	"key": "mo",
+	"key": "DIS",
 	"format": "{1}x{2} ~ {3}Hz"
 	},
 
-	"wm",
-	
+	{
+	"type": "wm",
+	"key": "WM "
+	},
 	{
 	"type": "terminal",
-	"key": "cmd"
+	"key": "CMD"
 	},
 	
 	{
 	"type": "cpu",
-	"key": "cpu",
+	"key": "CPU",
 	"format": "{1} ({5}) ~ {7}"
 	},
 	
 	{
 	"type": "gpu",
-	"key": "gpu",
+	"key": "GPU",
 	"hideType": "integrated",
 	"format": "{2}"
 	},
 	
 	{
 	"type": "memory",
-	"key": "mem"
+	"key": "RAM"
 	},
 	
 	{
 	"type": "disk",
-	"key": "Dsk",
+	"key": "DSK",
 	"format": "{1}/{2} ({3}) ~ {9}"
 	},
 	"break"
