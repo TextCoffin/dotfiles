@@ -3,10 +3,14 @@
 "logo": {"source": "~/.config/fastfetch/logo.txt"},
 	"display": {
 	"separator": " ~ ",
-	"color": {
-	"title": "magenta",
-	"keys": "magenta"
-	}	
+		"size": {
+			"ndigits": 0
+		},
+		
+		"color": {
+			"title": "magenta",
+			"keys": "magenta"
+		}	
 },
 "modules": [
 	{
@@ -17,7 +21,7 @@
 	},
 	
 	"separator",
-	
+
 	{
 	"type": "os",
 	"key": "OS "
@@ -25,18 +29,19 @@
 
 	{
 	"type": "uptime",
-	"key": "UP "
+	"key": "UP ",
+	"format": "{2}h {3}m"
 	},
 
-	{
-	"type": "packages",
-	"key": "PKG"
-	},
+	//{
+	//"type": "packages",
+	//"key": "PKG"
+	//},
 
 	{
 	"type": "display",
 	"key": "DIS",
-	"format": "{1}x{2} ~ {3}Hz"
+	"format": "{1}x{2}\u001b[70G ~ {3}Hz"
 	},
 
 	{
@@ -51,7 +56,7 @@
 	{
 	"type": "cpu",
 	"key": "CPU",
-	"format": "{1} ({5}) ~ {7}"
+	"format": "{1} ({5})\u001b[70G ~ {7}"
 	},
 	
 	{
@@ -69,8 +74,9 @@
 	{
 	"type": "disk",
 	"key": "DSK",
-	"format": "{1}/{2} ({3}) ~ {9}"
+	"format": "{1}/{2} ({3})\u001b[70G ~ {9}"
 	},
+
 	"break"
 ]
 }
