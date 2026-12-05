@@ -41,13 +41,15 @@
 	{
 	"type": "display",
 	"key": "DIS",
-	"format": "{1}x{2}\u001b[70G ~ {3}Hz"
+	//"format": "{1}x{2}\u001b[70G ~ {3}Hz"
+	"format": "{1}x{2}"
 	},
 
 	{
 	"type": "wm",
 	"key": "WM "
 	},
+
 	{
 	"type": "terminal",
 	"key": "CMD"
@@ -56,25 +58,28 @@
 	{
 	"type": "cpu",
 	"key": "CPU",
-	"format": "{1} ({5})\u001b[70G ~ {7}"
+	//"format": "{1~4} ({5})\u001b[70G ~ {7}"
+	"format": "{1~4}"
 	},
 	
 	{
 	"type": "gpu",
 	"key": "GPU",
 	"hideType": "integrated",
-	"format": "{2}"
+	"format": "{2~4}"
 	},
 	
 	{
 	"type": "memory",
-	"key": "RAM"
+	"key": "RAM",
+	"format": "{1}/{2}"
 	},
 	
 	{
 	"type": "disk",
 	"key": "DSK",
-	"format": "{1}/{2} ({3})\u001b[70G ~ {9}"
+	// "format": "{1}/{2} ({3})\u001b[70G ~ {9}"
+	"format": "{1}/{2}"
 	},
 
 	"break"
