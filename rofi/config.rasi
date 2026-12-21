@@ -1,7 +1,7 @@
 * {
     /* Насыщенный глубокий фиолетовый без розового подтона */
-    bg:          rgba(0, 0, 0, 0.0);
-    bg-alt:      rgba(124, 58, 237, 0.14);
+    bg:          rgba(13, 15, 23, 0.05);
+    bg-alt:      rgba(124, 58, 237, 0.16);
     fg:          #f8f8f2;
     fg-muted:    #94a3b8;
     accent:      #7c3aed;
@@ -16,7 +16,6 @@
 
 window {
     background-color: @bg;
-    transparency:     "real";
     border:           2px;
     border-color:     @border-col;
     border-radius:    12px;
