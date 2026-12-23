@@ -1,5 +1,5 @@
 #!/bin/sh
-cd
+cd ~ || exit 1
 
 m_a_t() {
     if [ -z "$1" ] || [ -z "$2" ]; then
@@ -30,90 +30,92 @@ m_a_t() {
     fi
 }
 
+apps=("btop" "cava" "fastfetch" "fish" "foot" "picom" "rofi")
 
-read -p "Save (Y/n)" answer
-case "$answer" in
-	[yY]* | "" )
-mkdir savecfg
-echo "if cannot create - already have"
-	if [ -d ~/.config/fastfetch ]; then
-	echo "fastfetch have"
-		m_a_t "$HOME/.config/fastfetch" "savecfg"
+for prog in "${apps[@]}"; do
+	if command -v "$prog" >/dev/null 2>&1; then
+		declare "$prog=1"
+	else
+		declare "$prog=0"
+	fi
+done
+
+if [ -d "$HOME/vxwm" ] || command -v vxwm >/dev/null 2>&1; then
+	vxwm=1
+else
+	vxwm=0
+fi
+
+install_cfg() {
+		local app="$1"
+	if [ "${!app:-0}" -eq 1 ]; then
+		rm -rf "$HOME/.config/$app"
+		mv "$HOME/dotfiles/$app" "$HOME/.config/"
+		echo "installed $app"
+	else
+		echo "skipped $app (not installed in system)"
+	fi
+}
+
+while true; do
 	
-	else
-	echo "skip..."
-	fi
-########
-	if [ -d ~/.config/btop ]; then
-	echo "btop have"
-		m_a_t "$HOME/.config/btop" "savecfg"
-	
-	else
-	echo "skip..."
-	fi
-########
-	if [ -d ~/.config/fish ]; then
-	echo "fish have"
-		m_a_t "$HOME/.config/fish" "savecfg"
+	echo "enter your choice to install"
+	echo "1 - btop"
+	echo "2 - cava"
+	echo "3 - fastfetch"
+	echo "4 - fish"
+	echo "5 - foot"
+	echo "6 - picom"
+	echo "7 - rofi"
+	echo "8 - vxwm"
+    	echo "9 - save(everything)"
+	echo "0 - exit"
 
-	else
-	echo "skip..."
-	fi
-########
+	read -p ">> " answer
+	case "$answer" in
+	[1-7])
+		install_cfg "${apps[$((answer-1))]}"
+        ;;
+        8)
+		if [ "${vxwm:-0}" -eq 1 ]; then
+              		if [ -d "$HOME/vxwm" ]; then
+			rm -rf "$HOME/vxwm/config.h"
+			mv "$HOME/dotfiles/vxwm/config.h" "$HOME/vxwm/"
+			cd "$HOME/vxwm" || exit 1
+			sudo make clean install
+			cd - > /dev/null || exit 1
+			echo "installed vxwm"
+		else
+			echo "~/vxwm does not exist."
+		fi
+		else
+			echo "Skipped vxwm (not found in system or ~/vxwm)"
+		fi
 	;;
-########
-	[nN]* )
-	
-		rm -rf ~/.config/fastfetch
-		rm -rf ~/.config/btop
-		rm -rf ~/.config/fish
+	9)
+			mkdir -p savecfg
+		for app in "${apps[@]}"; do
+                	if [ "${!app:-0}" -eq 1 ]; then
+				m_a_t "$HOME/.config/$app" "savecfg"
+		fi
+		done
 
-	echo "ok"
+		if [ "${vxwm:-0}" -eq 1 ] && [ -f "$HOME/vxwm/config.h" ]; then
+			mkdir -p savecfg/vxwm
+			m_a_t "$HOME/vxwm/config.h" "savecfg/vxwm"
+		fi
 	;;
-	* )
-esac
+	0|q|exit)
+			echo "exit"
+			break
+	;;
+	*)
+			echo "invalid"
+	;;
+	esac
+done
 
-read -p "do you need/have alacritty? (N/y)" answer
-case "$answer" in
-	[yY] )
-	if [ -d ~/.config/alacritty ]; then
-        echo "alacritty have"
-		m_a_t "$HOME/.config/alacritty" "savecfg"
-        else
-        echo "skip..."
-        fi
-	rm -rf ~/.config/alacritty
-	mv dotfiles/alacritty ~/.config/
-	;;
-	[nN]* | "" )
-	echo "skip..."
-	;;
-	* )
-esac
-
-read -p "do you have vxwm? (N/y)" answer
-case "$answer" in
-	[yY]* )
-	if [ -f ~/vxwm/config.h ]; then
-		mkdir -p savecfg/vxwm
-		m_a_t "$HOME/vxwm/config.h" "savecfg/vxwm"
-	else
-	echo "skip..."
-	fi
-		mv dotfiles/vxwm/config.h ~/vxwm/
-		cd ~/vxwm || exit 1
-		sudo make clean install
-	;;
-	[nN]* | "" )
-	echo "skip..."
-	;;
-	* )
-esac
-
-cd
-mv dotfiles/fastfetch ~/.config/
-mv dotfiles/btop ~/.config/
-mv dotfiles/fish ~/.config/
+cd ~ || exit 1
 
 rm -rf ~/dotfiles/
 echo "rm -rf ~/dotfiles/"
